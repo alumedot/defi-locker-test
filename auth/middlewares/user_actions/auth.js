@@ -5,28 +5,28 @@ const asyncErrorHandler = require("../helpers/asyncErrorHandler");
 const getPassport = require("../../config/getPassport");
 
 exports.isAuthenticatedUser = asyncErrorHandler(async (req, res, next) => {
-  const { token } = req.cookies;
+    const { token } = req.cookies;
 
-  if (!token) {
-    return next(new ErrorHandler("Please Login to Access", 401));
-  }
+    if (!token) {
+        return next(new ErrorHandler("Please Login to Access", 401));
+    }
 
-  const decodedData = jwt.verify(token, process.env.JWT_SECRET);
-  req.user = await User.findById(decodedData.id);
-  next();
+    const decodedData = jwt.verify(token, process.env.JWT_SECRET);
+    req.user = await User.findById(decodedData.id);
+    next();
 });
 
 const auth = (() => {
-  getPassport();
+    getPassport();
 })();
 
 exports.authorizeRoles = (...roles) => {
-  return (req, res, next) => {
-    if (!roles.includes(req.user.role)) {
-      return next(
-        new ErrorHandler(`Role: ${req.user.role} is not allowed`, 403)
-      );
-    }
-    next();
-  };
+    return (req, res, next) => {
+        if (!roles.includes(req.user.role)) {
+            return next(
+                new ErrorHandler(`Role: ${req.user.role} is not allowed`, 403)
+            );
+        }
+        next();
+    };
 };
