@@ -15,9 +15,9 @@ import Icons from "./views/Icons/Icons.js";
 import NotificationsPage from "./views/Notifications/Notifications.js";
 import UpgradeToPro from "./views/UpgradeToPro/UpgradeToPro.js";
 
-import TokenLock from "./views/TokenLock/TokenLock.js";
+// Unified Lock component (replaces TokenLock and LiquidityLock)
+import Lock from "./views/Lock/Lock.js";
 import Presale from "./views/Presale/Presale.js";
-import LiquidityLock from "./views/LiquidityLock/LiquidityLock.js";
 import Farm from "./views/Farm/Farm.js";
 import Staking from "./views/Staking/Staking.js";
 import CreateToken from "./views/CreateToken/CreateToken.js";
@@ -26,19 +26,11 @@ import RTLPage from "./views/RTLPage/RTLPage.js";
 
 const dashboardRoutes = [
   {
-    path: "/tokenlock",
-    name: "Token Lock",
-    rtlName: "التطور للاحترافية",
+    path: "/lock",
+    name: "Locker",
+    rtlName: "خزانة",
     icon: LockIcon,
-    component: TokenLock,
-    layout: "/client",
-  },
-  {
-    path: "/liquiditylock",
-    name: "Liquidity Lock",
-    rtlName: "التطور للاحترافية",
-    icon: LockIcon,
-    component: LiquidityLock,
+    component: Lock,
     layout: "/client",
   },
   {
